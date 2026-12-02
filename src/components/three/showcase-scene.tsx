@@ -91,7 +91,7 @@ function Rings() {
 }
 
 function Stage({ progress, active }: { progress: RefObject<number>; active: boolean }) {
-  const { size, camera, gl, scene } = useThree();
+  const { size, camera, gl, scene, invalidate } = useThree();
   const rig = useRef<THREE.Group>(null);
   const phone = useRef<THREE.Group>(null);
   const laptop = useRef<THREE.Group>(null);
@@ -123,16 +123,26 @@ function Stage({ progress, active }: { progress: RefObject<number>; active: bool
     const laptopGroup = laptop.current;
     if (laptopGroup) laptopGroup.visible = true;
     let cancelled = false;
+    let raf = 0;
     const done = () => {
-      if (!cancelled && laptopGroup) laptopGroup.visible = false;
+      if (cancelled) return;
+      invalidate();
+      // two frames: one for the requested draw, one to be sure it has happened before the
+      // laptop goes back to hidden (it only belongs on screen later in the story)
+      raf = requestAnimationFrame(() => {
+        raf = requestAnimationFrame(() => {
+          if (!cancelled && laptopGroup) laptopGroup.visible = false;
+        });
+      });
     };
     const compiler = gl as typeof gl & { compileAsync?: (s: typeof scene, c: typeof camera) => Promise<unknown> };
     if (typeof compiler.compileAsync === "function") compiler.compileAsync(scene, camera).then(done, done);
     else done();
     return () => {
       cancelled = true;
+      cancelAnimationFrame(raf);
     };
-  }, [gl, scene, camera]);
+  }, [gl, scene, camera, invalidate]);
 
   useEffect(() => {
     phoneScreen.uniforms.uTexA!.value = sStore.texture;
