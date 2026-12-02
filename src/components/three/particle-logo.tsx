@@ -227,6 +227,25 @@ function LogoParticles({ state, count, width, offset }: { state: RefObject<HeroS
     };
   }, [camera, gl, offset]);
 
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const target = points.current;
+    if (!target) {
+      setReady(true);
+      return;
+    }
+    let cancelled = false;
+    const done = () => {
+      if (!cancelled) setReady(true);
+    };
+    const compiler = gl as typeof gl & { compileAsync?: (o: THREE.Object3D, c: THREE.Camera) => Promise<unknown> };
+    if (typeof compiler.compileAsync === "function") compiler.compileAsync(target, camera).then(done, done);
+    else done();
+    return () => {
+      cancelled = true;
+    };
+  }, [gl, camera]);
+
   useFrame((frame, delta) => {
     const u = material.uniforms;
     u.uTime!.value += delta;
@@ -248,7 +267,7 @@ function LogoParticles({ state, count, width, offset }: { state: RefObject<HeroS
 
   return (
     <group ref={group} position={[offset[0], offset[1], 0]}>
-      <points ref={points} geometry={geometry} material={material} frustumCulled={false} />
+      <points ref={points} geometry={geometry} material={material} frustumCulled={false} visible={ready} />
     </group>
   );
 }

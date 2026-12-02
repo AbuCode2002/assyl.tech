@@ -38,6 +38,7 @@ export function Preloader() {
       const progress = { v: 0 };
 
       const tl = gsap.timeline({
+        paused: true,
         onComplete: () => {
           document.documentElement.style.overflow = "";
           setGone(true);
@@ -75,12 +76,21 @@ export function Preloader() {
         0,
       );
 
+      const begin = () => tl.play();
+      const hasIdle = typeof window.requestIdleCallback === "function";
+      const idle = hasIdle ? window.requestIdleCallback(begin, { timeout: 700 }) : window.setTimeout(begin, 160);
+
       tl.addLabel("exit")
         .to(q("[data-content]"), { opacity: 0, y: -20, duration: 0.45, ease: "power2.in" }, "exit")
         .add(() => markIntroDone(), "exit+=0.25")
         .to(q("[data-panel-top]"), { yPercent: -100, duration: 1.1, ease: "expo.inOut" }, "exit+=0.2")
         .to(q("[data-panel-bottom]"), { yPercent: 100, duration: 1.1, ease: "expo.inOut" }, "exit+=0.2")
         .to(q("[data-seam]"), { scaleX: 0, duration: 0.8, ease: "expo.inOut" }, "exit+=0.1");
+
+      return () => {
+        if (hasIdle) window.cancelIdleCallback(idle);
+        else clearTimeout(idle);
+      };
     },
     { scope: root },
   );

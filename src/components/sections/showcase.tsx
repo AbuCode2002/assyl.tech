@@ -49,7 +49,14 @@ export function Showcase() {
     const idle = (cb: () => void) => {
       idleId = hasIdle ? window.requestIdleCallback(cb, { timeout: 2500 }) : window.setTimeout(cb, 1200);
     };
-    const offIntro = onIntroDone(() => idle(() => setNear(true)));
+    // markIntroDone() fires a quarter of a second into the preloader's exit, while the curtain is
+    // still sliding. Compiling this scene there cost a ~0.9 s frame on a cold load (ANGLE/d3d11
+    // exposes no KHR_parallel_shader_compile, so the work is on the main thread whatever we do),
+    // which is the stutter the emblem animation used to end with. Wait out the exit, then idle.
+    let hold = 0;
+    const offIntro = onIntroDone(() => {
+      hold = window.setTimeout(() => idle(() => setNear(true)), 1200);
+    });
     // …or immediately if the visitor gets close before that happens
     const nearIo = new IntersectionObserver(([e]) => e?.isIntersecting && setNear(true), { rootMargin: "200% 0px" });
     const viewIo = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), { rootMargin: "10% 0px" });
@@ -57,6 +64,7 @@ export function Showcase() {
     viewIo.observe(el);
     return () => {
       offIntro();
+      clearTimeout(hold);
       if (hasIdle) window.cancelIdleCallback(idleId);
       else clearTimeout(idleId);
       nearIo.disconnect();

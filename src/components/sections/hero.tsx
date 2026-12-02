@@ -32,6 +32,7 @@ export function Hero() {
   const [active, setActive] = useState(true);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [introDone, setIntroDone] = useState(false);
+  const [particles, setParticles] = useState(false);
   const scrollTo = useScrollTo();
   const lines = t.raw("title") as string[];
   const tags = t.raw("tags") as string[];
@@ -49,6 +50,17 @@ export function Hero() {
   }, []);
 
   useEffect(() => onIntroDone(() => setIntroDone(true)), []);
+
+  useEffect(() => {
+    if (!introDone) return;
+    const start = () => setParticles(true);
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const id = hasIdle ? window.requestIdleCallback(start, { timeout: 2600 }) : window.setTimeout(start, 1600);
+    return () => {
+      if (hasIdle) window.cancelIdleCallback(id);
+      else clearTimeout(id);
+    };
+  }, [introDone]);
 
   // intro + scroll choreography
   useGSAP(
@@ -109,7 +121,7 @@ export function Hero() {
 
       {/* WebGL particle logo */}
       <div aria-hidden className="absolute inset-0">
-        {webgl && introDone && <ParticleLogoCanvas state={scene} active={active} />}
+        {webgl && particles && <ParticleLogoCanvas state={scene} active={active} />}
         {webgl === false && (
           <div className="absolute inset-0 flex items-start justify-center pt-[18vh] md:items-center md:justify-end md:pr-[8vw] md:pt-0">
             <LogoMark className="w-[70vw] max-w-[640px] text-fg drop-shadow-[0_0_60px_rgba(59,123,255,0.45)] md:w-[46vw]" />
