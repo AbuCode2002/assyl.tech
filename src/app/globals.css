@@ -190,3 +190,19 @@ html {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Work-card preview state lives in a data attribute: flipping React state on every
+   play/pause re-rendered the card while it scrolled past. */
+[data-work-card] article[data-playing] video {
+  opacity: 1;
+}
+[data-work-card] article[data-playing] [data-live-dot] {
+  background-color: #56e1ff;
+  box-shadow: 0 0 10px rgb(86 225 255 / 0.9);
+}
+[data-work-card] article[data-playing] [data-live-on] {
+  display: inline;
+}
+[data-work-card] article[data-playing] [data-live-off] {
+  display: none;
+}

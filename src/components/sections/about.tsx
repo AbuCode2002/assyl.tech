@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { HudCorners, SectionEyebrow, StatusDot } from "@/components/ui/hud";
 import { FadeIn, RevealText } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
@@ -38,7 +38,8 @@ const ICONS = [
 /** Terminal card that types its lines when scrolled into view. */
 function Terminal({ lines }: { lines: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [typed, setTyped] = useState<string[]>([]);
+  const pre = useRef<HTMLPreElement>(null);
+  const parts = lines.map((l) => ({ check: l.startsWith("✓"), body: l.startsWith("✓") ? l.slice(1) : l }));
 
   useEffect(() => {
     const el = ref.current;
@@ -50,11 +51,24 @@ function Terminal({ lines }: { lines: string[] }) {
         io.disconnect();
         let line = 0;
         let char = 0;
+        const rows = () => Array.from(pre.current?.querySelectorAll<HTMLElement>("[data-row]") ?? []);
         const tick = () => {
           if (line >= lines.length) return;
           char++;
-          const snapshot = [...lines.slice(0, line), lines[line]!.slice(0, char)];
-          setTyped(snapshot);
+          const all = rows();
+          const row = all[line];
+          if (row) {
+            row.hidden = false;
+            const check = row.querySelector<HTMLElement>("[data-check]");
+            if (check) check.hidden = false;
+            const body = row.querySelector<HTMLElement>("[data-body]");
+            const raw = lines[line]!;
+            if (body) body.textContent = raw.startsWith("✓") ? raw.slice(1, Math.max(1, char)) : raw.slice(0, char);
+            all.forEach((r, i) => {
+              const cur = r.querySelector<HTMLElement>("[data-cursor]");
+              if (cur) cur.hidden = i !== line;
+            });
+          }
           if (char >= lines[line]!.length) {
             line++;
             char = 0;
@@ -82,19 +96,17 @@ function Terminal({ lines }: { lines: string[] }) {
         </div>
         <span className="mono-label text-mute">~/assyl — zsh</span>
       </div>
-      <pre dir="ltr" className="min-h-[220px] whitespace-pre-wrap px-5 py-5 text-start font-mono text-[13px] leading-7 text-dim">
-        {typed.map((l, i) => (
-          <div key={i} className={i === 0 ? "text-fg" : l.startsWith("→") ? "text-ion" : ""}>
+      <pre ref={pre} dir="ltr" className="min-h-[220px] whitespace-pre-wrap px-5 py-5 text-start font-mono text-[13px] leading-7 text-dim">
+        {parts.map((p, i) => (
+          <div key={i} data-row hidden className={i === 0 ? "text-fg" : lines[i]!.startsWith("→") ? "text-ion" : ""}>
             {i === 0 && <span className="text-signal">$ </span>}
-            {l.startsWith("✓") ? (
-              <>
-                <span className="text-ok">✓</span>
-                {l.slice(1)}
-              </>
-            ) : (
-              l
+            {p.check && (
+              <span data-check hidden className="text-ok">
+                ✓
+              </span>
             )}
-            {i === typed.length - 1 && <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-blink bg-fg/80" />}
+            <span data-body />
+            <span data-cursor hidden className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-blink bg-fg/80" />
           </div>
         ))}
       </pre>

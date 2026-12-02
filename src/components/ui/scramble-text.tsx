@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { TextComponent, TextTag } from "./reveal";
 
 const GLYPHS = "!<>-_\\/[]{}—=+*^?#01АБВЖЗЛЯҚӘ§░▒▓";
@@ -21,12 +21,17 @@ type Props = {
 export function ScrambleText({ text, as: Tag = "span", className, trigger = "view", hover = false, duration = 900, delay = 0 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const frame = useRef<number>(0);
-  const [output, setOutput] = useState(trigger === "none" || trigger === "hover" ? text : " ");
+  const out = useRef<HTMLSpanElement>(null);
+  // the server markup keeps the pre-animation value so hydration matches
+  const initial = trigger === "none" || trigger === "hover" ? text : " ";
+  const write = (v: string) => {
+    if (out.current) out.current.textContent = v;
+  };
 
   const run = useCallback(() => {
     cancelAnimationFrame(frame.current);
     if (document.dir === "rtl" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setOutput(text);
+      write(text);
       return;
     }
     const start = performance.now() + delay;
@@ -40,9 +45,9 @@ export function ScrambleText({ text, as: Tag = "span", className, trigger = "vie
         else if (now < start) s += i < 1 ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : " ";
         else s += GLYPHS[(Math.random() * GLYPHS.length) | 0];
       }
-      setOutput(s);
+      write(s);
       if (t < 1) frame.current = requestAnimationFrame(step);
-      else setOutput(text);
+      else write(text);
     };
     frame.current = requestAnimationFrame(step);
   }, [text, duration, delay]);
@@ -71,7 +76,9 @@ export function ScrambleText({ text, as: Tag = "span", className, trigger = "vie
   const Comp = Tag as unknown as TextComponent;
   return (
     <Comp ref={ref} className={className} aria-label={text} onMouseEnter={hover || trigger === "hover" ? run : undefined}>
-      <span aria-hidden>{output}</span>
+      <span ref={out} aria-hidden>
+        {initial}
+      </span>
     </Comp>
   );
 }

@@ -34,7 +34,11 @@ export function WorkCard({ item, index, total, speed, className, onOpen }: Props
   const pillTo = useRef<{ x: gsap.QuickToFunc; y: gsap.QuickToFunc } | null>(null);
   const tracked = useRef(false);
   const [scramble, setScramble] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const playing = useRef(false);
+  const setPlaying = (on: boolean) => {
+    playing.current = on;
+    if (cardRef.current) cardRef.current.toggleAttribute("data-playing", on);
+  };
 
   useGSAP(
     () => {
@@ -133,7 +137,7 @@ export function WorkCard({ item, index, total, speed, className, onOpen }: Props
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     placePill(e);
-    if (!playing) armPlay();
+    if (!playing.current) armPlay();
   };
   const onLeave = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -151,7 +155,7 @@ export function WorkCard({ item, index, total, speed, className, onOpen }: Props
       <img src={item.poster} alt="" aria-hidden decoding="async" loading="lazy" className="absolute inset-0 size-full object-cover" />
       <video
         ref={videoRef}
-        className={cn("absolute inset-0 size-full object-cover transition-opacity duration-300", playing ? "opacity-100" : "opacity-0")}
+        className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300"
         muted
         loop
         playsInline
@@ -224,13 +228,11 @@ export function WorkCard({ item, index, total, speed, className, onOpen }: Props
               <span className="text-fg">{pad2(index + 1)}</span> / {pad2(total)}
             </span>
             <span className="flex items-center gap-2">
-              <span
-                className={cn(
-                  "size-1.5 rounded-full transition-[background-color,box-shadow] duration-300",
-                  playing ? "bg-ion shadow-[0_0_10px_rgb(86_225_255/0.9)]" : "bg-mute",
-                )}
-              />
-              {playing ? t("live") : t("preview")}
+              <span data-live-dot className="size-1.5 rounded-full bg-mute transition-[background-color,box-shadow] duration-300" />
+              <span data-live-on hidden>
+                {t("live")}
+              </span>
+              <span data-live-off>{t("preview")}</span>
             </span>
           </div>
           <div className="pointer-events-none absolute inset-x-6 bottom-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-mute sm:inset-x-8 sm:bottom-7">

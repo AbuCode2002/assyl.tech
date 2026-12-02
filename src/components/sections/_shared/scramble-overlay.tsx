@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 
 const GLYPHS = "!<>-_\\/[]{}=+*^?#01АБВЖЗЛЯҚӘ§░▒▓";
@@ -21,39 +21,47 @@ export function ScrambleOverlay({
   duration?: number;
   className?: string;
 }) {
-  const [frame, setFrame] = useState<string | null>(null);
+  const base = useRef<HTMLSpanElement>(null);
+  const over = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!play || document.dir === "rtl" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const chars = Array.from(text);
     const start = performance.now();
     let raf = 0;
+    const rest = () => {
+      if (base.current) base.current.style.visibility = "";
+      if (over.current) {
+        over.current.style.display = "none";
+        over.current.textContent = "";
+      }
+    };
+    if (base.current) base.current.style.visibility = "hidden";
+    if (over.current) over.current.style.display = "";
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       if (t >= 1) {
-        setFrame(null);
+        rest();
         return;
       }
       const revealed = Math.floor(t * chars.length);
-      setFrame(
-        chars
+      if (over.current)
+        over.current.textContent = chars
           .map((ch, i) => (i < revealed || KEEP.has(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
-          .join(""),
-      );
+          .join("");
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      rest();
+    };
   }, [play, text, duration]);
 
   return (
     <span className={cn("relative inline-block", className)}>
-      <span className={frame ? "opacity-0" : undefined}>{text}</span>
-      {frame && (
-        <span aria-hidden className="absolute inset-0">
-          {frame}
-        </span>
-      )}
+      <span ref={base}>{text}</span>
+      <span ref={over} aria-hidden className="absolute inset-0" style={{ display: "none" }} />
     </span>
   );
 }

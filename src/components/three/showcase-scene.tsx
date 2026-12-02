@@ -117,10 +117,21 @@ function Stage({ progress, active }: { progress: RefObject<number>; active: bool
   const sDash = useScreenSource(CLIPS.dashboard.video, CLIPS.dashboard.poster, active && laptopNear);
   const sChat = useScreenSource(CLIPS.assistant.video, CLIPS.assistant.poster, active && laptopNear);
 
-  // Compile every shader up front (including the still-hidden laptop) so nothing compiles mid-scroll.
+  // Warm up every shader (including the still-hidden laptop) so nothing compiles mid-scroll.
+  // Asynchronously: a plain gl.compile() of this scene blocks the main thread for ~0.9 s.
   useEffect(() => {
-    if (laptop.current) laptop.current.visible = true;
-    gl.compile(scene, camera);
+    const laptopGroup = laptop.current;
+    if (laptopGroup) laptopGroup.visible = true;
+    let cancelled = false;
+    const done = () => {
+      if (!cancelled && laptopGroup) laptopGroup.visible = false;
+    };
+    const compiler = gl as typeof gl & { compileAsync?: (s: typeof scene, c: typeof camera) => Promise<unknown> };
+    if (typeof compiler.compileAsync === "function") compiler.compileAsync(scene, camera).then(done, done);
+    else done();
+    return () => {
+      cancelled = true;
+    };
   }, [gl, scene, camera]);
 
   useEffect(() => {

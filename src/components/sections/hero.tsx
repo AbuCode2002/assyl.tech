@@ -109,7 +109,7 @@ export function Hero() {
 
       {/* WebGL particle logo */}
       <div aria-hidden className="absolute inset-0">
-        {webgl && <ParticleLogoCanvas state={scene} active={active} />}
+        {webgl && introDone && <ParticleLogoCanvas state={scene} active={active} />}
         {webgl === false && (
           <div className="absolute inset-0 flex items-start justify-center pt-[18vh] md:items-center md:justify-end md:pr-[8vw] md:pt-0">
             <LogoMark className="w-[70vw] max-w-[640px] text-fg drop-shadow-[0_0_60px_rgba(59,123,255,0.45)] md:w-[46vw]" />
