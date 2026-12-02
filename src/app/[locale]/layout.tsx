@@ -21,11 +21,14 @@ const manrope = Manrope({
 });
 // JetBrains Mono has no Ә, Ғ, Қ, Ң, Ұ, Һ — those fall through to Noto Sans Mono, which keeps the
 // monospace rhythm. adjustFontFallback is off so the generated fallback family does not win first.
+// Only six Kazakh glyphs fall through to this face, so it is not preloaded: three more
+// woff2 files in the intro's preload burst cost more than a late swap on those letters.
 const notoMono = Noto_Sans_Mono({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: ["400", "500"],
   variable: "--font-noto-mono",
   display: "swap",
+  preload: false,
 });
 const jetbrains = JetBrains_Mono({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
