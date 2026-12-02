@@ -3,6 +3,7 @@
 import Lenis from "lenis";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
+import { setJumping } from "@/lib/jump";
 
 const LenisContext = createContext<Lenis | null>(null);
 
@@ -35,8 +36,20 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 export function useScrollTo() {
   const lenis = useLenis();
   return (target: string | number) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.6, offset: 0 });
-    else if (typeof target === "string") document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+    if (lenis) {
+      // Flag the jump so heavy work can stand down while the page sweeps past it. The timer is a
+      // fallback: onComplete does not fire when the visitor grabs the scroll mid-flight.
+      setJumping(true);
+      const clear = window.setTimeout(() => setJumping(false), 1900);
+      lenis.scrollTo(target, {
+        duration: 1.6,
+        offset: 0,
+        onComplete: () => {
+          window.clearTimeout(clear);
+          setJumping(false);
+        },
+      });
+    } else if (typeof target === "string") document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
     else window.scrollTo({ top: target, behavior: "smooth" });
   };
 }

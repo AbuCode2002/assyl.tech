@@ -12,6 +12,7 @@ import type { Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
+import { isJumping, onJump } from "@/lib/jump";
 
 const ShowcaseScene = dynamic(() => import("@/components/three/showcase-scene"), { ssr: false });
 
@@ -28,6 +29,7 @@ export function Showcase() {
   const [chapter, setChapter] = useState(0);
   const [near, setNear] = useState(false);
   const [inView, setInView] = useState(false);
+  const [jumping, setJumpingState] = useState(false);
   const [webgl, setWebgl] = useState(true);
   const scrollTo = useScrollTo();
 
@@ -70,6 +72,12 @@ export function Showcase() {
       nearIo.disconnect();
       viewIo.disconnect();
     };
+  }, []);
+
+  // Stand down while a menu jump sweeps the page past this section.
+  useEffect(() => {
+    setJumpingState(isJumping());
+    return onJump(setJumpingState);
   }, []);
 
   useGSAP(
@@ -128,7 +136,7 @@ export function Showcase() {
 
         {/* 3D */}
         <div aria-hidden className="absolute inset-0">
-          {webgl && near && <ShowcaseScene progress={progress} active={inView} />}
+          {webgl && near && <ShowcaseScene progress={progress} active={inView && !jumping} />}
           {!webgl && (
             <div className="absolute inset-0 flex items-center justify-center md:justify-end md:pr-[10vw]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
