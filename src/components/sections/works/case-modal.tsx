@@ -177,9 +177,9 @@ export function CaseModal({ items, index, onNavigate, onClose }: Props) {
 
   return createPortal(
     <div ref={rootRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-[89]">
-      <div data-m-layer aria-hidden className="absolute inset-0 bg-linear-to-br from-signal to-signal-2" />
+      <div data-m-layer aria-hidden className="absolute inset-0 bg-linear-to-br from-signal to-signal-2" style={{ willChange: "clip-path" }} />
 
-      <div data-m-content className="absolute inset-0 bg-void">
+      <div data-m-content className="absolute inset-0 bg-void" style={{ willChange: "clip-path" }}>
         <div ref={scrollerRef} data-lenis-prevent className="h-full overflow-y-auto overscroll-contain [scrollbar-width:thin]">
           {/* top bar */}
           <div className="sticky top-0 z-30 border-b border-line bg-void/[0.97]">
@@ -420,7 +420,7 @@ export function CaseModal({ items, index, onNavigate, onClose }: Props) {
         <div data-m-swap aria-hidden className="pointer-events-none absolute inset-0 z-40 bg-signal [clip-path:inset(100%_0_0_0)]" />
       </div>
 
-      <div data-m-line aria-hidden className="pointer-events-none absolute inset-0 opacity-0">
+      <div data-m-line aria-hidden className="pointer-events-none absolute inset-0 opacity-0" style={{ willChange: "clip-path" }}>
         <span className="absolute inset-x-0 top-0 h-px bg-ion shadow-[0_0_24px_3px_rgb(86_225_255/0.65)]" />
       </div>
     </div>,
