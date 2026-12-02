@@ -70,7 +70,11 @@ function ServiceRow({
   const panelId = `service-${id}-panel`;
 
   const onPanelTransitionEnd = (e: TransitionEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget && e.propertyName === "grid-template-rows") ScrollTrigger.refresh();
+    if (e.target !== e.currentTarget || e.propertyName !== "grid-template-rows") return;
+    // refresh() re-measures every trigger on the page synchronously; doing that in the frame the
+    // panel finishes opening cost a 67 ms hitch, so it waits for the next idle slot.
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => ScrollTrigger.refresh(), { timeout: 400 });
+    else window.setTimeout(() => ScrollTrigger.refresh(), 0);
   };
 
   const discuss = (e: MouseEvent<HTMLAnchorElement>) => {

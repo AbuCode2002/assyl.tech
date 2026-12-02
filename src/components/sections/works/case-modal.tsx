@@ -449,10 +449,14 @@ function ModalVideo({ item, mobile }: { item: WorkItem; mobile: boolean }) {
   };
 
   const video = (
+    <>
+      {/* Same reason as the work cards: a `poster` attribute is decoded synchronously at first
+          paint, which cost a 183 ms frame the moment the case opened. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={item.poster} alt="" aria-hidden decoding="async" className="absolute inset-0 size-full object-cover" />
     <video
       ref={ref}
       className="absolute inset-0 size-full object-cover"
-      poster={item.poster}
       muted
       loop
       playsInline
@@ -470,6 +474,7 @@ function ModalVideo({ item, mobile }: { item: WorkItem; mobile: boolean }) {
     >
       <source src={item.video} type="video/mp4" />
     </video>
+    </>
   );
 
   return (
