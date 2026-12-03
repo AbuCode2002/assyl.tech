@@ -83,7 +83,7 @@ export default async function VisitorsPage({ searchParams }: PageProps<"/admin/v
           <EmptyState
             icon={<IconUsers />}
             title={online ? "Сейчас на сайте никого нет" : "Визитов не найдено"}
-            description={online ? "Онлайн — активность за последние 2 минуты." : "Измените период или фильтры."}
+            description={online ? "Онлайн - активность за последние 2 минуты." : "Измените период или фильтры."}
           />
         </Card>
       ) : (
@@ -173,12 +173,12 @@ export default async function VisitorsPage({ searchParams }: PageProps<"/admin/v
                             <DeviceIcon device={s.device} size={15} /> {deviceLabel(s.device)}
                           </span>
                         </TD>
-                        <TD className="whitespace-nowrap text-dim">{[s.browser, s.os].filter(Boolean).join(" · ") || "—"}</TD>
+                        <TD className="whitespace-nowrap text-dim">{[s.browser, s.os].filter(Boolean).join(" · ") || "-"}</TD>
                         <TD className="whitespace-nowrap text-dim">
                           {channelLabel(s.channel)}
                           {s.referrerHost && s.channel === "referral" ? <span className="block text-[11.5px] text-mute">{s.referrerHost}</span> : null}
                         </TD>
-                        <TD className="max-w-[160px] truncate font-mono text-[12px] text-dim">{s.landingPath ?? "—"}</TD>
+                        <TD className="max-w-[160px] truncate font-mono text-[12px] text-dim">{s.landingPath ?? "-"}</TD>
                         <TD className="text-right whitespace-nowrap text-fg tabular-nums">{formatDuration(s.duration)}</TD>
                         <TD className="text-right text-fg tabular-nums">{s.maxScroll}%</TD>
                         <TD className="text-right text-dim tabular-nums">{s.events}</TD>

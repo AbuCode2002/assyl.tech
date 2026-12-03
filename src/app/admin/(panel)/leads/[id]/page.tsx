@@ -134,7 +134,7 @@ export default async function LeadDetailPage({ params }: PageProps<"/admin/leads
                 ].map(([label, value]) => (
                   <div key={label} className="rounded-xl border border-line bg-graphite/40 px-3.5 py-2.5">
                     <dt className="text-[12px] text-dim">{label}</dt>
-                    <dd className="mt-0.5 text-[14px] break-words text-fg">{value ?? "—"}</dd>
+                    <dd className="mt-0.5 text-[14px] break-words text-fg">{value ?? "-"}</dd>
                   </div>
                 ))}
               </dl>
@@ -176,7 +176,7 @@ export default async function LeadDetailPage({ params }: PageProps<"/admin/leads
                   compact
                   icon={<IconSpark />}
                   title="Нет событий"
-                  description="Трекинг не зафиксировал действий — возможно, у посетителя блокировщик или заявка создана до запуска аналитики."
+                  description="Трекинг не зафиксировал действий - возможно, у посетителя блокировщик или заявка создана до запуска аналитики."
                 />
               )}
             </CardBody>
@@ -252,7 +252,7 @@ export default async function LeadDetailPage({ params }: PageProps<"/admin/leads
                   </InfoRow>
                 ))}
                 <InfoRow label="Страница">
-                  <span className="font-mono text-[12px]">{lead.page ?? session?.landingPath ?? "—"}</span>
+                  <span className="font-mono text-[12px]">{lead.page ?? session?.landingPath ?? "-"}</span>
                 </InfoRow>
                 {session?.landingPath && session.landingPath !== lead.page ? (
                   <InfoRow label="Вход">
@@ -260,7 +260,7 @@ export default async function LeadDetailPage({ params }: PageProps<"/admin/leads
                   </InfoRow>
                 ) : null}
                 {session?.referrerHost ? <InfoRow label="Реферер">{session.referrerHost}</InfoRow> : null}
-                <InfoRow label="Язык сайта">{LOCALE_LABELS[lead.locale ?? ""] ?? lead.locale ?? "—"}</InfoRow>
+                <InfoRow label="Язык сайта">{LOCALE_LABELS[lead.locale ?? ""] ?? lead.locale ?? "-"}</InfoRow>
               </dl>
             </CardBody>
           </Card>
@@ -272,7 +272,7 @@ export default async function LeadDetailPage({ params }: PageProps<"/admin/leads
                 <InfoRow label="Страна">
                   <span aria-hidden>{flagEmoji(lead.country)}</span> {countryName(lead.country)}
                 </InfoRow>
-                <InfoRow label="Город">{lead.city ?? "—"}</InfoRow>
+                <InfoRow label="Город">{lead.city ?? "-"}</InfoRow>
                 <InfoRow label="Устройство">
                   <span className="inline-flex items-center gap-1.5">
                     <DeviceIcon device={lead.device} size={14} /> {deviceLabel(lead.device)}
@@ -334,7 +334,7 @@ function ContactRow({ label, value, href }: { label: string; value: string | nul
             <CopyButton value={value} label={`Скопировать ${label.toLowerCase()}`} />
           </>
         ) : (
-          <span className="text-[13px] text-mute">—</span>
+          <span className="text-[13px] text-mute">-</span>
         )}
       </dd>
     </div>

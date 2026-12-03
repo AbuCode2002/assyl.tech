@@ -56,7 +56,7 @@ export const CHANNEL_LABELS: Record<string, string> = {
 };
 
 export function channelLabel(channel: string | null | undefined): string {
-  if (!channel) return "—";
+  if (!channel) return "-";
   return CHANNEL_LABELS[channel] ?? channel;
 }
 
@@ -67,7 +67,7 @@ export const DEVICE_LABELS: Record<string, string> = {
 };
 
 export function deviceLabel(device: string | null | undefined): string {
-  if (!device) return "—";
+  if (!device) return "-";
   return DEVICE_LABELS[device] ?? device;
 }
 
@@ -107,7 +107,7 @@ const CLICK_LABELS: Record<string, string> = {
 };
 
 export function clickLabel(name: string | null | undefined): string {
-  if (!name) return "—";
+  if (!name) return "-";
   if (CLICK_LABELS[name]) return CLICK_LABELS[name];
   if (name.startsWith("work-open-")) return `Открыл кейс «${name.slice("work-open-".length)}»`;
   return name;
@@ -161,7 +161,7 @@ export function flagEmoji(code: string | null | undefined): string {
 }
 
 /**
- * Chart palette — brand hues stepped into the dark-surface lightness band
+ * Chart palette - brand hues stepped into the dark-surface lightness band
  * (validated against #0a0d14: band, chroma, CVD and contrast checks pass in this order).
  */
 export const CHART_COLORS = ["#3b7bff", "#28a2c4", "#9b6bff", "#1fa874", "#c28014"] as const;

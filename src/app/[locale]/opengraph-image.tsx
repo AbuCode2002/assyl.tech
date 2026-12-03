@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { BRACKET_STROKE, LOGO_PATHS } from "@/components/ui/logo-paths";
 
-export const alt = "assyl.tech — apps, websites, software";
+export const alt = "assyl.tech - apps, websites, software";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

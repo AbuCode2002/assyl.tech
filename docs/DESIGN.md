@@ -1,4 +1,4 @@
-# assyl.tech — design system
+# assyl.tech - design system
 
 Concept: **"deep-space command deck"**. A void-black canvas where colour and light come from
 3D/WebGL objects and one brand signal colour; UI chrome is thin hairlines, monospace HUD
@@ -27,13 +27,13 @@ Tailwind classes: `bg-void`, `text-dim`, `border-line`, `bg-signal`, `text-ion`,
 
 ## Typography
 
-- **Display** — `font-display` (Unbounded, supports Kazakh Cyrillic). Headlines weight 500–600,
+- **Display** - `font-display` (Unbounded, supports Kazakh Cyrillic). Headlines weight 500–600,
   tight leading `leading-[0.95]`, tracking `-0.03em`, fluid sizes with `clamp()`:
   - H1 hero: `clamp(44px, 8.2vw, 148px)`
   - H2 section: `clamp(36px, 5.6vw, 96px)`
   - H3: `clamp(22px, 2.2vw, 34px)`
-- **Body** — `font-sans` (Manrope) 16–19px, `text-dim`, leading 1.6, max ~60ch.
-- **HUD / labels** — `mono-label` (JetBrains Mono 11px, uppercase, tracking .16em). Used for
+- **Body** - `font-sans` (Manrope) 16–19px, `text-dim`, leading 1.6, max ~60ch.
+- **HUD / labels** - `mono-label` (JetBrains Mono 11px, uppercase, tracking .16em). Used for
   eyebrows `[02] ── SERVICES`, metadata, coordinates, counters, button text.
 - Numbers (stats, indices): display font, `tabular-nums`.
 
@@ -84,8 +84,8 @@ Use `t.raw()` for arrays/objects. `useLocale()` returns `"ru" | "kz" | "en" | "a
 `<html dir>` comes from `htmlDir` in `src/i18n/routing.ts`; `isRtl(locale)` is the helper for components.
 Under `[dir="rtl"]` `globals.css` swaps `--font-display` / `--font-sans` / `--font-mono` to Noto Kufi Arabic
 and IBM Plex Sans Arabic (the Latin faces have no Arabic glyphs) and resets letter-spacing, which otherwise
-pulls joined Arabic letters apart. Prefer logical utilities — `start-*`, `end-*`, `ms-*`, `ps-*`, `text-start`,
-`text-end` — over `left-*`/`right-*`; flex and grid flow flips on its own, absolute positioning does not.
+pulls joined Arabic letters apart. Prefer logical utilities - `start-*`, `end-*`, `ms-*`, `ps-*`, `text-start`,
+`text-end` - over `left-*`/`right-*`; flex and grid flow flips on its own, absolute positioning does not.
 Horizontal GSAP motion needs a direction multiplier (see `process-scroller.tsx`), and so does the marquee.
 
 ## Analytics hooks

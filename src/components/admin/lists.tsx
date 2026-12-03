@@ -29,7 +29,7 @@ export function RecentLeadsList({ leads }: { leads: RecentLead[] }) {
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13.5px] font-medium text-fg">{lead.name}</p>
               <p className="truncate text-[12px] text-dim">
-                {lead.services.length ? lead.services.map((s) => SERVICE_LABELS[s] ?? s).join(", ") : lead.phone ?? lead.email ?? lead.telegram ?? "—"}
+                {lead.services.length ? lead.services.map((s) => SERVICE_LABELS[s] ?? s).join(", ") : lead.phone ?? lead.email ?? lead.telegram ?? "-"}
               </p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">

@@ -2,7 +2,7 @@ import { useId } from "react";
 import { cn } from "@/lib/cn";
 import { BRACKET_STROKE, LOGO_PATHS } from "./logo-paths";
 
-/** assyl.tech "A" mark — white A, blue swoosh, code brackets. viewBox 620×420 */
+/** assyl.tech "A" mark - white A, blue swoosh, code brackets. viewBox 620×420 */
 export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
   const id = useId().replace(/:/g, "");
   const blue = mono ? "currentColor" : `url(#sw-${id})`;

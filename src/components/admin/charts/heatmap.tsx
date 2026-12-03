@@ -5,14 +5,14 @@ import { formatNumber, plural } from "@/lib/admin/format";
 
 const DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
-/** Weekday × hour heatmap, sequential single hue (signal) — more is brighter on the dark surface. */
+/** Weekday × hour heatmap, sequential single hue (signal) - more is brighter on the dark surface. */
 export function WeekHourHeatmap({ grid }: { grid: number[][] }) {
   const max = Math.max(0, ...grid.flat());
   const total = grid.flat().reduce((a, b) => a + b, 0);
   const [hover, setHover] = useState<{ d: number; h: number } | null>(null);
 
   const readout = hover
-    ? `${DAYS[hover.d]}, ${String(hover.h).padStart(2, "0")}:00–${String((hover.h + 1) % 24).padStart(2, "0")}:00 — ${formatNumber(grid[hover.d]![hover.h]!)} ${plural(grid[hover.d]![hover.h]!, "визит", "визита", "визитов")}`
+    ? `${DAYS[hover.d]}, ${String(hover.h).padStart(2, "0")}:00–${String((hover.h + 1) % 24).padStart(2, "0")}:00 - ${formatNumber(grid[hover.d]![hover.h]!)} ${plural(grid[hover.d]![hover.h]!, "визит", "визита", "визитов")}`
     : `Всего ${formatNumber(total)} ${plural(total, "визит", "визита", "визитов")} · время Алматы`;
 
   return (
@@ -33,7 +33,7 @@ export function WeekHourHeatmap({ grid }: { grid: number[][] }) {
                     <button
                       key={h}
                       type="button"
-                      aria-label={`${DAYS[d]} ${h}:00 — ${v}`}
+                      aria-label={`${DAYS[d]} ${h}:00 - ${v}`}
                       onMouseEnter={() => setHover({ d, h })}
                       onFocus={() => setHover({ d, h })}
                       onMouseLeave={() => setHover(null)}

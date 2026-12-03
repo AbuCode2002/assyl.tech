@@ -10,7 +10,7 @@ export async function proxy(req: NextRequest) {
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (pathname === "/admin/login") return NextResponse.next();
-    // Optimistic check only — every admin page and action verifies the session again on the server.
+    // Optimistic check only - every admin page and action verifies the session again on the server.
     const token = req.cookies.get(SESSION_COOKIE)?.value;
     if (!token || !(await verifySessionToken(token))) {
       const url = req.nextUrl.clone();

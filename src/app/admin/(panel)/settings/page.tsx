@@ -77,7 +77,7 @@ export default async function SettingsPage() {
                   Откройте <a className="text-fg underline decoration-line-strong underline-offset-2 hover:decoration-fg" href="https://t.me/BotFather" target="_blank" rel="noreferrer">@BotFather</a>, отправьте <code className="font-mono text-fg">/newbot</code> и следуйте подсказкам.
                 </>,
                 <>Скопируйте токен вида <code className="font-mono text-fg">123456789:AA…</code> в поле «Токен бота».</>,
-                <>Напишите своему боту любое сообщение — или добавьте бота в рабочую группу и напишите там.</>,
+                <>Напишите своему боту любое сообщение - или добавьте бота в рабочую группу и напишите там.</>,
                 <>
                   Откройте в браузере{" "}
                   <code className="font-mono text-[12px] break-all text-fg">https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> и найдите{" "}

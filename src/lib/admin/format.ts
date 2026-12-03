@@ -48,24 +48,24 @@ const clean = (s: string) => s.replace(/\s?г\./g, "").replace(/\./g, "");
 /** "13 сент, 14:05" (year added if not the current year). */
 export function formatDateTime(v: DateInput): string {
   const d = toDate(v);
-  if (!d) return "—";
+  if (!d) return "-";
   const sameYear = yearFmt.format(d) === yearFmt.format(new Date());
   return clean((sameYear ? dateTimeFmt : dateTimeYearFmt).format(d));
 }
 
 export function formatFullDateTime(v: DateInput): string {
   const d = toDate(v);
-  return d ? fullDateFmt.format(d) : "—";
+  return d ? fullDateFmt.format(d) : "-";
 }
 
 export function formatDate(v: DateInput): string {
   const d = toDate(v);
-  return d ? clean(dateFmt.format(d)) : "—";
+  return d ? clean(dateFmt.format(d)) : "-";
 }
 
 export function formatTime(v: DateInput, seconds = false): string {
   const d = toDate(v);
-  return d ? (seconds ? timeSecFmt : timeFmt).format(d) : "—";
+  return d ? (seconds ? timeSecFmt : timeFmt).format(d) : "-";
 }
 
 /** "YYYY-MM-DD" bucket label → "13 сент". */
@@ -76,7 +76,7 @@ export function formatDayKey(key: string): string {
 }
 
 export function formatNumber(n: number | null | undefined): string {
-  if (n === null || n === undefined || Number.isNaN(n)) return "—";
+  if (n === null || n === undefined || Number.isNaN(n)) return "-";
   return numFmt.format(Math.round(n));
 }
 
@@ -87,14 +87,14 @@ export function formatCompact(n: number): string {
 }
 
 export function formatPercent(ratio: number | null | undefined, digits = 1): string {
-  if (ratio === null || ratio === undefined || !Number.isFinite(ratio)) return "—";
+  if (ratio === null || ratio === undefined || !Number.isFinite(ratio)) return "-";
   const v = ratio * 100;
   return `${v.toFixed(v !== 0 && Math.abs(v) < 10 ? digits : 0).replace(".", ",")}%`;
 }
 
 /** Seconds → "2 мин 05 с" / "45 с" / "1 ч 12 мин". */
 export function formatDuration(seconds: number | null | undefined): string {
-  if (seconds === null || seconds === undefined || !Number.isFinite(seconds)) return "—";
+  if (seconds === null || seconds === undefined || !Number.isFinite(seconds)) return "-";
   const s = Math.max(0, Math.round(seconds));
   if (s < 60) return `${s} с`;
   const m = Math.floor(s / 60);
@@ -115,7 +115,7 @@ export function formatOffset(seconds: number): string {
 /** "5 мин назад", "2 ч назад", "3 дн назад" or a date. */
 export function formatRelative(v: DateInput, now: Date = new Date()): string {
   const d = toDate(v);
-  if (!d) return "—";
+  if (!d) return "-";
   const diff = Math.round((now.getTime() - d.getTime()) / 1000);
   if (diff < 45) return "только что";
   if (diff < 3600) return `${Math.max(1, Math.round(diff / 60))} мин назад`;

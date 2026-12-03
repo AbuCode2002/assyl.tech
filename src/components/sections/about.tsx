@@ -94,7 +94,7 @@ function Terminal({ lines }: { lines: string[] }) {
           <span className="size-2.5 rounded-full bg-fg/15" />
           <span className="size-2.5 rounded-full bg-signal" />
         </div>
-        <span className="mono-label text-mute">~/assyl — zsh</span>
+        <span className="mono-label text-mute">~/assyl - zsh</span>
       </div>
       <pre ref={pre} dir="ltr" className="min-h-[220px] whitespace-pre-wrap px-5 py-5 text-start font-mono text-[13px] leading-7 text-dim">
         {parts.map((p, i) => (

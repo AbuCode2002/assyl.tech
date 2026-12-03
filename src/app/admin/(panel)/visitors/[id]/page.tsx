@@ -137,9 +137,9 @@ export default async function SessionDetailPage({ params }: PageProps<"/admin/vi
                   </InfoRow>
                 ))}
                 <InfoRow label="Страница входа">
-                  <span className="font-mono text-[12px]">{session.landingPath ?? "—"}</span>
+                  <span className="font-mono text-[12px]">{session.landingPath ?? "-"}</span>
                 </InfoRow>
-                <InfoRow label="Язык сайта">{LOCALE_LABELS[session.locale ?? ""] ?? session.locale ?? "—"}</InfoRow>
+                <InfoRow label="Язык сайта">{LOCALE_LABELS[session.locale ?? ""] ?? session.locale ?? "-"}</InfoRow>
               </dl>
               {session.referrer ? (
                 <p className="mt-3 rounded-lg bg-graphite/60 px-3 py-2 font-mono text-[11px] break-all text-mute">{session.referrer}</p>
@@ -154,16 +154,16 @@ export default async function SessionDetailPage({ params }: PageProps<"/admin/vi
                 <InfoRow label="Страна">
                   <span aria-hidden>{flagEmoji(session.country)}</span> {countryName(session.country)}
                 </InfoRow>
-                <InfoRow label="Город">{session.city ?? "—"}</InfoRow>
+                <InfoRow label="Город">{session.city ?? "-"}</InfoRow>
                 <InfoRow label="Устройство">
                   <span className="inline-flex items-center gap-1.5">
                     <DeviceIcon device={session.device} size={14} /> {deviceLabel(session.device)}
                   </span>
                 </InfoRow>
-                <InfoRow label="Браузер">{session.browser ?? "—"}</InfoRow>
-                <InfoRow label="ОС">{session.os ?? "—"}</InfoRow>
-                <InfoRow label="Экран">{session.screen ?? "—"}</InfoRow>
-                <InfoRow label="Язык браузера">{visitor?.language ?? "—"}</InfoRow>
+                <InfoRow label="Браузер">{session.browser ?? "-"}</InfoRow>
+                <InfoRow label="ОС">{session.os ?? "-"}</InfoRow>
+                <InfoRow label="Экран">{session.screen ?? "-"}</InfoRow>
+                <InfoRow label="Язык браузера">{visitor?.language ?? "-"}</InfoRow>
                 <InfoRow label="Последняя активность">{formatDateTime(session.lastSeenAt)}</InfoRow>
               </dl>
               <p className="mt-3 font-mono text-[10.5px] break-all text-mute">ID {session.visitorId}</p>

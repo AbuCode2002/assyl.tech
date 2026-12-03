@@ -113,7 +113,7 @@ export function WorkCard({ item, index, total, speed, className, onOpen }: Props
   };
 
   // Hover intent: a card sliding under a resting cursor while the page scrolls must not start
-  // loading/decoding video mid-scroll — wait for a short, scroll-free hover.
+  // loading/decoding video mid-scroll - wait for a short, scroll-free hover.
   const intent = useRef<ReturnType<typeof setTimeout> | null>(null);
   const armPlay = () => {
     if (intent.current || !videoRef.current || prefersReducedMotion()) return;

@@ -44,7 +44,7 @@ export function Showcase() {
       setWebgl(false);
     }
     const el = root.current!;
-    // Mount the 3D scene while the browser is idle after the intro — never mid-scroll — so shader
+    // Mount the 3D scene while the browser is idle after the intro - never mid-scroll - so shader
     // compilation and texture uploads don't cause a freeze when the section arrives.
     let idleId = 0;
     const hasIdle = typeof window.requestIdleCallback === "function";

@@ -59,7 +59,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
 
         {devHint ? (
           <p className="mt-4 rounded-xl border border-dashed border-line px-3.5 py-2.5 text-center text-[12px] leading-relaxed text-mute">
-            Dev-режим: первый админ создаётся автоматически —{" "}
+            Dev-режим: первый админ создаётся автоматически -{" "}
             <span className="font-mono text-dim">{DEV_DEFAULTS.email}</span> /{" "}
             <span className="font-mono text-dim">{DEV_DEFAULTS.password}</span>. В production задайте ADMIN_EMAIL и
             ADMIN_PASSWORD.

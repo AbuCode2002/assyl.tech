@@ -106,7 +106,7 @@ export function Hero() {
     >
       {/* atmosphere */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* soft glows as gradients — a CSS blur() of this size is expensive to rasterise */}
+        {/* soft glows as gradients - a CSS blur() of this size is expensive to rasterise */}
         <div className="absolute inset-0 [background:radial-gradient(ellipse_45%_55%_at_78%_40%,rgb(59_123_255/0.2),transparent_70%),radial-gradient(ellipse_50%_35%_at_30%_105%,rgb(90_92_255/0.12),transparent_70%)] max-md:[background:radial-gradient(ellipse_80%_45%_at_50%_25%,rgb(59_123_255/0.22),transparent_70%)]" />
         <div
           className="absolute inset-0 opacity-[0.35]"
@@ -153,7 +153,7 @@ export function Hero() {
       {/* content */}
       <div data-content className="container-x relative flex h-full flex-col justify-end pb-[clamp(28px,6vh,72px)]">
         <div className="grid items-end gap-10 lg:grid-cols-12">
-          {/* container query: the headline is sized from THIS column, not the viewport —
+          {/* container query: the headline is sized from THIS column, not the viewport -
               each line is clipped by its own overflow-hidden wrapper (reveal animation). */}
           <div className="[container-type:inline-size] lg:col-span-9">
             <p data-fade className="mono-label mb-6 flex items-center gap-3 md:hidden">

@@ -23,7 +23,7 @@ export function KpiCard({
   hint?: string;
   className?: string;
 }) {
-  let deltaText = "—";
+  let deltaText = "-";
   let direction: "up" | "down" | "flat" = "flat";
 
   if (deltaMode === "points") {

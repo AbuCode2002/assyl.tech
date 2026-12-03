@@ -25,7 +25,7 @@ export function Works() {
     features: p.features[locale],
     stack: p.stack,
     accent: p.accent,
-    // decorative address in the browser frame — neutral, no client branding
+    // decorative address in the browser frame - neutral, no client branding
     url: `assyltech.kz/cases/${p.id}`,
   }));
 

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 
 const GLYPHS = "!<>-_\\/[]{}=+*^?#01АБВЖЗЛЯҚӘ§░▒▓";
-const KEEP = new Set([" ", "·", ".", ",", "—", "-"]);
+const KEEP = new Set([" ", "·", ".", ",", "-", "-"]);
 
 /**
  * Glyph "decode" that runs each time `play` changes (e.g. a hover counter).

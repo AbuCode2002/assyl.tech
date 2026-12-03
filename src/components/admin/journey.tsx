@@ -32,7 +32,7 @@ function describe(e: EventRow): { icon: ReactNode; title: ReactNode; tone: "defa
     case "form_submit":
       return { icon: <IconSend size={14} />, title: "Отправил заявку", tone: "ok" };
     case "video":
-      return { icon: <IconPlay size={14} />, title: <>Видео: {e.name ?? "—"}</>, tone: "default" };
+      return { icon: <IconPlay size={14} />, title: <>Видео: {e.name ?? "-"}</>, tone: "default" };
     case "locale":
       return { icon: <IconLanguage size={14} />, title: <>Сменил язык: {LOCALE_LABELS[e.name ?? ""] ?? e.name}</>, tone: "default" };
     default:

@@ -496,7 +496,7 @@ export function LeadForm() {
               />
             </FormGroup>
 
-            {/* honeypot — humans never see or reach it */}
+            {/* honeypot - humans never see or reach it */}
             <div aria-hidden className="pointer-events-none absolute -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0">
               <input
                 type="text"

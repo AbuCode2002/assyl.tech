@@ -49,7 +49,7 @@ export function BarList({
                 {item.extra ? <span className="text-[12px] text-mute">{item.extra}</span> : null}
                 <span className="font-medium text-fg">{valueFormatter(item.value)}</span>
                 {showShare ? (
-                  <span className="w-11 text-right text-[12px] text-dim">{sum > 0 ? formatPercent(item.value / sum, 0) : "—"}</span>
+                  <span className="w-11 text-right text-[12px] text-dim">{sum > 0 ? formatPercent(item.value / sum, 0) : "-"}</span>
                 ) : null}
               </span>
             </div>

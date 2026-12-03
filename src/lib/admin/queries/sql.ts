@@ -28,7 +28,7 @@ export const num = (v: unknown): number => {
   return Number.isFinite(n) ? n : 0;
 };
 
-/** `<column> in [start, end)` — column is a trusted raw SQL identifier like `s.started_at`. */
+/** `<column> in [start, end)` - column is a trusted raw SQL identifier like `s.started_at`. */
 export const inRange = (column: string, start: Date, end: Date) => {
   const col = sql.raw(column);
   return sql`${col} >= ${tsParam(start)} and ${col} < ${tsParam(end)}`;

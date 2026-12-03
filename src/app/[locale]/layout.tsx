@@ -19,7 +19,7 @@ const manrope = Manrope({
   variable: "--font-manrope",
   display: "swap",
 });
-// JetBrains Mono has no Ә, Ғ, Қ, Ң, Ұ, Һ — those fall through to Noto Sans Mono, which keeps the
+// JetBrains Mono has no Ә, Ғ, Қ, Ң, Ұ, Һ - those fall through to Noto Sans Mono, which keeps the
 // monospace rhythm. adjustFontFallback is off so the generated fallback family does not win first.
 // Only six Kazakh glyphs fall through to this face, so it is not preloaded: three more
 // woff2 files in the intro's preload burst cost more than a late swap on those letters.
@@ -39,7 +39,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 // Arabic faces: preload off so Latin pages never fetch them. globals.css swaps the font tokens
-// under [dir="rtl"] — Unbounded and Manrope have no Arabic glyphs at all.
+// under [dir="rtl"] - Unbounded and Manrope have no Arabic glyphs at all.
 const kufiArabic = Noto_Kufi_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600"],
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const path = locale === routing.defaultLocale ? "/" : `/${locale}`;
   return {
     metadataBase: new URL(site.url),
-    title: { default: t("title"), template: `%s — ${site.name}` },
+    title: { default: t("title"), template: `%s - ${site.name}` },
     description: t("description"),
     alternates: {
       canonical: path,
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   };
 }
 
-/** Structured data: who we are, what we do and how to reach us — read by search engines. */
+/** Structured data: who we are, what we do and how to reach us - read by search engines. */
 function organizationJsonLd(locale: Locale, description: string, services: string[]) {
   return {
     "@context": "https://schema.org",

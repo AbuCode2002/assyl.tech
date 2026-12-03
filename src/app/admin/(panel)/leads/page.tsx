@@ -99,7 +99,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-[15px] font-medium text-fg">{lead.name}</p>
-                      <p className="mt-0.5 truncate text-[13px] text-dim">{lead.phone ?? lead.telegram ?? lead.email ?? "—"}</p>
+                      <p className="mt-0.5 truncate text-[13px] text-dim">{lead.phone ?? lead.telegram ?? lead.email ?? "-"}</p>
                     </div>
                     <span className="shrink-0 font-mono text-[12px] text-mute">#{lead.number}</span>
                   </div>
@@ -163,10 +163,10 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
                             <Chip key={s}>{SERVICE_LABELS[s] ?? s}</Chip>
                           ))}
                           {lead.services.length > 3 ? <Chip>+{lead.services.length - 3}</Chip> : null}
-                          {lead.services.length === 0 ? <span className="text-mute">—</span> : null}
+                          {lead.services.length === 0 ? <span className="text-mute">-</span> : null}
                         </div>
                       </TD>
-                      <TD className="whitespace-nowrap text-dim">{lead.budget ?? "—"}</TD>
+                      <TD className="whitespace-nowrap text-dim">{lead.budget ?? "-"}</TD>
                       <TD className="whitespace-nowrap text-dim">{channelLabel(lead.channel)}</TD>
                       <TD>
                         <StatusSelect leadId={lead.id} status={lead.status} />
@@ -178,7 +178,7 @@ export default async function LeadsPage({ searchParams }: PageProps<"/admin/lead
             </TableWrap>
           </Card>
           {leads.length >= 500 ? (
-            <p className="text-center text-[12px] text-mute">Показаны последние 500 заявок — уточните фильтры или выгрузите CSV.</p>
+            <p className="text-center text-[12px] text-mute">Показаны последние 500 заявок - уточните фильтры или выгрузите CSV.</p>
           ) : null}
         </>
       )}

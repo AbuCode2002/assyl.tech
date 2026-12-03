@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { TextComponent, TextTag } from "./reveal";
 
-const GLYPHS = "!<>-_\\/[]{}—=+*^?#01АБВЖЗЛЯҚӘ§░▒▓";
+const GLYPHS = "!<>-_\\/[]{}-=+*^?#01АБВЖЗЛЯҚӘ§░▒▓";
 
 type Props = {
   text: string;

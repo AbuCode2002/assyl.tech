@@ -62,7 +62,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Вовлечённость по блокам" description="Доля визитов, в которых блок попал в экран — в порядке на странице" />
+          <CardHeader title="Вовлечённость по блокам" description="Доля визитов, в которых блок попал в экран - в порядке на странице" />
           <CardBody>
             {total ? (
               <BarList
@@ -178,8 +178,8 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
                 {utm.map((u) => (
                   <TR key={`${u.source}|${u.medium}|${u.campaign}`}>
                     <TD className="font-mono text-[12px] text-fg">{u.source}</TD>
-                    <TD className="font-mono text-[12px] text-dim">{u.medium ?? "—"}</TD>
-                    <TD className="font-mono text-[12px] text-dim">{u.campaign ?? "—"}</TD>
+                    <TD className="font-mono text-[12px] text-dim">{u.medium ?? "-"}</TD>
+                    <TD className="font-mono text-[12px] text-dim">{u.campaign ?? "-"}</TD>
                     <TD className="text-right text-fg tabular-nums">{formatNumber(u.sessions)}</TD>
                     <TD className="text-right text-fg tabular-nums">{formatNumber(u.leads)}</TD>
                     <TD className="text-right text-dim tabular-nums">{formatPercent(u.sessions ? u.leads / u.sessions : 0, 1)}</TD>

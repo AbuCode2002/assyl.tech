@@ -41,7 +41,7 @@ export async function sendTelegram(text: string, override?: TelegramSettings): P
     );
     const failed = results.filter((r) => !r.ok).map((r) => ("error" in r ? r.error : ""));
     if (failed.length === results.length) return { ok: false, error: failed.join("; ") };
-    return failed.length ? { ok: true, error: `часть получателей недоступна — ${failed.join("; ")}` } : { ok: true };
+    return failed.length ? { ok: true, error: `часть получателей недоступна - ${failed.join("; ")}` } : { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "network error" };
   }

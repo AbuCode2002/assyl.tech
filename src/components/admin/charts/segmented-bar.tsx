@@ -28,7 +28,7 @@ export function SegmentedBar({ segments, total }: { segments: Segment[]; total?:
             {s.icon ? <span className="text-dim">{s.icon}</span> : null}
             <span className="flex-1 text-fg">{s.label}</span>
             <span className="font-medium text-fg tabular-nums">{formatNumber(s.value)}</span>
-            <span className="w-11 text-right text-[12px] text-dim tabular-nums">{sum ? formatPercent(s.value / sum, 0) : "—"}</span>
+            <span className="w-11 text-right text-[12px] text-dim tabular-nums">{sum ? formatPercent(s.value / sum, 0) : "-"}</span>
           </li>
         ))}
       </ul>

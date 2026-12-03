@@ -20,7 +20,7 @@
     },
     {
       "title": "Development in sprints",
-      "description": "We work in two-week sprints. Each one ends with a demo of a working build — results, not status reports.",
+      "description": "We work in two-week sprints. Each one ends with a demo of a working build - results, not status reports.",
       "deliverables": ["Demo after every sprint", "Staging environment", "Transparent task backlog"],
       "duration": "6+ weeks"
     },

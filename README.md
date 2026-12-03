@@ -1,4 +1,4 @@
-# assyl.tech — сайт студии + админка
+# assyl.tech - сайт студии + админка
 
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Three.js / React Three Fiber · GSAP + Lenis · next-intl (RU / KZ / EN / AR) · Drizzle ORM + PostgreSQL
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-- Сайт: http://localhost:3000 (казахский — `/kz`, английский — `/en`, арабский — `/ar`)
+- Сайт: http://localhost:3000 (казахский - `/kz`, английский - `/en`, арабский - `/ar`)
 - Админка: http://localhost:3000/admin
 
 Docker для разработки **не нужен**: если `DATABASE_URL` не задан, поднимается встроенный PostgreSQL (PGlite)
@@ -41,7 +41,7 @@ npm install        # только если изменился package.json
 npm run dev
 ```
 
-**Закончили — отправить изменения:**
+**Закончили - отправить изменения:**
 
 ```bash
 git add -A
@@ -49,9 +49,9 @@ git commit -m "что сделано"
 git push
 ```
 
-Важно: база данных у каждого компьютера своя (`.data/pglite`, в git не попадает) — заявки, аналитика и
+Важно: база данных у каждого компьютера своя (`.data/pglite`, в git не попадает) - заявки, аналитика и
 пароль админки локальные. Общими они станут после деплоя с единым `DATABASE_URL`.
-Файл `.env.local` тоже не хранится в git — создавайте его на каждом компьютере при необходимости.
+Файл `.env.local` тоже не хранится в git - создавайте его на каждом компьютере при необходимости.
 
 ## Где что менять
 
@@ -60,7 +60,7 @@ git push
 | Контакты (Instagram, Telegram, WhatsApp, email, телефон) | `src/lib/site.ts` |
 | Портфолио (работы, тексты, видео) | `src/content/projects.ts` + файлы в `public/media/` |
 | Тексты сайта на 4 языках | `src/messages/{ru,kz,en,ar}/*.json` |
-| Дизайн-токены (цвета, шрифты, эффекты) | `src/app/globals.css`, описание — `docs/DESIGN.md` |
+| Дизайн-токены (цвета, шрифты, эффекты) | `src/app/globals.css`, описание - `docs/DESIGN.md` |
 | 3D-сцена со смартфоном и ноутбуком | `src/components/three/showcase-scene.tsx` |
 | Частицы-логотип на первом экране | `src/components/three/particle-logo.tsx` |
 
@@ -85,13 +85,13 @@ git push
 
 Собственная, без сторонних сервисов и cookie-баннеров: визиты, уникальные посетители, источники (Instagram, Google, Telegram, UTM-метки),
 гео, устройства, глубина скролла, просмотр секций, клики по кнопкам, воронка до заявки, «онлайн сейчас».
-IP-адреса не хранятся — только солёный хэш.
+IP-адреса не хранятся - только солёный хэш.
 
 Для рекламы используйте UTM-ссылки, например: `https://assyltech.kz/?utm_source=instagram&utm_medium=bio&utm_campaign=profile`.
 
 ## Деплой
 
-### Вариант 1 — свой VPS (Docker Compose)
+### Вариант 1 - свой VPS (Docker Compose)
 
 ```bash
 cp .env.example .env         # заполните AUTH_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, ANALYTICS_SALT, NEXT_PUBLIC_SITE_URL
@@ -99,7 +99,7 @@ echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> .env
 docker compose up -d --build
 ```
 
-Сайт поднимется на порту 3000 — поставьте перед ним Nginx/Caddy с HTTPS. Пример для Caddy:
+Сайт поднимется на порту 3000 - поставьте перед ним Nginx/Caddy с HTTPS. Пример для Caddy:
 
 ```
 assyltech.kz {
@@ -107,9 +107,9 @@ assyltech.kz {
 }
 ```
 
-Если используете Cloudflare или Nginx с GeoIP — страна/город берутся из заголовков; иначе используется встроенная офлайн-база GeoIP.
+Если используете Cloudflare или Nginx с GeoIP - страна/город берутся из заголовков; иначе используется встроенная офлайн-база GeoIP.
 
-### Вариант 2 — Vercel + Neon (быстрый старт, бесплатно)
+### Вариант 2 - Vercel + Neon (быстрый старт, бесплатно)
 
 1. **База данных.** На [neon.tech](https://neon.tech) войдите через GitHub → Create project (регион Frankfurt) →
    скопируйте **Connection string** из блока Connect (вариант **Pooled connection**, в строке есть `-pooler`).
@@ -122,7 +122,7 @@ assyltech.kz {
    ```
 
    Так таблицы создаются на этапе сборки.
-4. **Environment Variables** — добавьте перед первым деплоем:
+4. **Environment Variables** - добавьте перед первым деплоем:
 
    | Переменная | Значение |
    |---|---|

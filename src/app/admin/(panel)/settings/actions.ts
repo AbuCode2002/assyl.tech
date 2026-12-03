@@ -51,13 +51,13 @@ export async function testTelegram(_prev: FormState, formData: FormData): Promis
   if (error) return { error };
   const res = await sendTelegram("✅ Тест уведомлений assyl.tech", override);
   return res.ok
-    ? { ok: true, message: "Тестовое сообщение отправлено — проверьте Telegram" }
+    ? { ok: true, message: "Тестовое сообщение отправлено - проверьте Telegram" }
     : { error: `Telegram ответил ошибкой: ${res.error ?? "неизвестно"}` };
 }
 
 const passwordSchema = z.object({
   current: z.string().min(1, "Введите текущий пароль"),
-  next: z.string().min(8, "Новый пароль — минимум 8 символов").max(200),
+  next: z.string().min(8, "Новый пароль - минимум 8 символов").max(200),
   confirm: z.string(),
 });
 
@@ -82,7 +82,7 @@ export async function changePassword(_prev: FormState, formData: FormData): Prom
 const adminSchema = z.object({
   email: z.email("Некорректный email").trim().toLowerCase().max(200),
   name: z.string().trim().min(1, "Введите имя").max(80),
-  password: z.string().min(8, "Пароль — минимум 8 символов").max(200),
+  password: z.string().min(8, "Пароль - минимум 8 символов").max(200),
 });
 
 export async function addAdmin(_prev: FormState, formData: FormData): Promise<FormState> {

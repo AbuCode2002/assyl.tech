@@ -116,7 +116,7 @@ export function startTracking() {
     lang: navigator.language,
   });
 
-  // active time — counts only while the tab is visible
+  // active time - counts only while the tab is visible
   let lastTick = Date.now();
   setInterval(() => {
     const now = Date.now();

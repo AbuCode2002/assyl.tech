@@ -8,7 +8,7 @@ const typeClass = "block w-max whitespace-nowrap font-display font-semibold lead
 /**
  * Edge-to-edge outlined wordmark with a "lens" that reveals the gradient fill.
  * The lens is a small circular clip moved with transforms only (the fill inside counter-moves),
- * so nothing but the lens area is ever repainted — animating a full-width mask-image was far too heavy.
+ * so nothing but the lens area is ever repainted - animating a full-width mask-image was far too heavy.
  */
 export function FooterWordmark({ text }: { text: string }) {
   const boxRef = useRef<HTMLDivElement>(null);

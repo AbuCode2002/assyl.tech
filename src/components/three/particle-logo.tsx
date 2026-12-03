@@ -161,7 +161,7 @@ function LogoParticles({ state, count, width, offset }: { state: RefObject<HeroS
     const cloud = new Float32Array(count * 3);
     const rand = new Float32Array(count * 4);
     for (let i = 0; i < count; i++) {
-      // thick spherical shell — the "jellyfish" core
+      // thick spherical shell - the "jellyfish" core
       const u = Math.random() * 2 - 1;
       const phi = Math.random() * Math.PI * 2;
       const r = 2.1 + Math.pow(Math.random(), 2.2) * 2.4;

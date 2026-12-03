@@ -17,7 +17,7 @@ export function OnlineIndicator({ initial, className }: { initial: number; class
         const json = (await res.json()) as { online?: number };
         if (!cancelled && typeof json.online === "number") setCount(json.online);
       } catch {
-        /* offline — keep last value */
+        /* offline - keep last value */
       }
     };
     const id = window.setInterval(tick, 15_000);

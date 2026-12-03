@@ -28,7 +28,7 @@ export const leadInputSchema = z
     visitorId: optionalText(64),
     sessionId: optionalText(64),
     page: optionalText(300),
-    /** honeypot — must stay empty */
+    /** honeypot - must stay empty */
     website: z.string().max(0).optional(),
     /** ms timestamp when the form was rendered */
     startedAt: z.number().optional(),

@@ -1,7 +1,7 @@
 {
   "eyebrow": "Services",
   "title": "What we [build]",
-  "intro": "We take on the whole product — from idea and interface to backend, integrations and launch — or step in at the stage you need.",
+  "intro": "We take on the whole product - from idea and interface to backend, integrations and launch - or step in at the stage you need.",
   "count": "{count} disciplines",
   "deliverables": "What’s included",
   "timeline": "Typical timeline",
@@ -9,7 +9,7 @@
   "discussAria": "Discuss: {service}",
   "items": {
     "mobile": {
-      "short": "iOS and Android from a single codebase — with offline mode, camera, maps and 3D.",
+      "short": "iOS and Android from a single codebase - with offline mode, camera, maps and 3D.",
       "description": "We design and build mobile apps for customers and teams: from on-site tools with calculations and 3D visualisation to services with payments and user accounts. We publish to the App Store and Google Play and support every release.",
       "deliverables": ["UX prototype", "UI design", "iOS & Android", "Backend & API", "Store release"],
       "timeline": "8–16 weeks"

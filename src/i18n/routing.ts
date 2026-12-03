@@ -10,7 +10,7 @@ export const routing = defineRouting({
 
 export type Locale = (typeof routing.locales)[number];
 
-/** BCP-47 tag for <html lang> — the URL uses "kz", the language code is "kk". */
+/** BCP-47 tag for <html lang> - the URL uses "kz", the language code is "kk". */
 export const htmlLang: Record<Locale, string> = { ru: "ru", kz: "kk", en: "en", ar: "ar" };
 
 /** Arabic is written right to left; everything else left to right. */

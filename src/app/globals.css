@@ -2,7 +2,7 @@
 
 /* ───────────────────────── assyl.tech design tokens ───────────────────────── */
 @theme {
-  /* surfaces — depth comes from tonal steps, not shadows */
+  /* surfaces - depth comes from tonal steps, not shadows */
   --color-void: #030407;
   --color-ink: #06080d;
   --color-carbon: #0a0d14;
@@ -18,7 +18,7 @@
   --color-dim: #8d95a8;
   --color-mute: #545b6d;
 
-  /* brand — the logo gradient is signal → signal-2 */
+  /* brand - the logo gradient is signal → signal-2 */
   --color-signal: #3b7bff;
   --color-signal-2: #5a5cff;
   --color-ion: #56e1ff;
@@ -165,7 +165,7 @@ html.lenis-scrolling [data-work-card] {
   pointer-events: none;
 }
 
-/* film grain overlay — static (an animated full-screen layer forces recompositing every frame) */
+/* film grain overlay - static (an animated full-screen layer forces recompositing every frame) */
 .grain-overlay {
   pointer-events: none;
   position: fixed;
