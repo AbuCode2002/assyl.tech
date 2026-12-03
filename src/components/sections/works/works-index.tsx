@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { TickRail } from "@/components/ui/hud";
 import { cn } from "@/lib/cn";
@@ -38,6 +38,34 @@ export function WorksIndex({ items }: { items: WorkItem[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
+  // The case view fills the screen, so Back has to close it instead of leaving the site. Opening
+  // pushes one history entry; Back pops it and closes the case, and closing from the UI pops that
+  // entry itself so the stack does not grow with every case the visitor looks at.
+  const fromHistory = useRef(false);
+  const pushed = useRef(false);
+  const isOpen = open !== null;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    window.history.pushState({ assylCase: true }, "");
+    pushed.current = true;
+    const onPop = () => {
+      fromHistory.current = true;
+      pushed.current = false;
+      setOpen(null);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [isOpen]);
+
+  const closeCase = () => {
+    setOpen(null);
+    if (pushed.current && !fromHistory.current) {
+      pushed.current = false;
+      window.history.back();
+    }
+    fromHistory.current = false;
+  };
   const total = items.length;
   const layout = layoutFor(items);
 
@@ -171,7 +199,7 @@ export function WorksIndex({ items }: { items: WorkItem[] }) {
       </ol>
 
       {open !== null && items[open] && (
-        <CaseModal items={items} index={open} onNavigate={setOpen} onClose={() => setOpen(null)} />
+        <CaseModal items={items} index={open} onNavigate={setOpen} onClose={closeCase} />
       )}
     </div>
   );
